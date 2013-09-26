@@ -54,7 +54,7 @@ apt-offline get C:\apt-offline.sig --bug-reports --threads 5
 ```
 There are many more options that you can pass to `apt-offline`, like the `--bundle` option which would generate for you, an archive file with all the data.
 
-Once completed, you could just copy the data (an archive file, if you used the --bundle option) back to the removable medium and copy it back onto your offline host.
+Once completed, you could just copy the data (an archive file, if you used the `--bundle` option) back to the removable medium and copy it back onto your offline host.
 
 **Step 3**
 
@@ -68,4 +68,4 @@ If there were packages that needed to be upgraded, now they would all be availab
 
 If you had used the `--bug-reports` switch that I mentioned earlier, during install `apt-offline` would prompt you with the list of bug reports related to the packages on your machine that need be upgraded/installed - not just the list but the full bug report will be available for you to look at and evaluate the severity involved.
 
-As you can see from the article above, apt-offline helps you achieve the power of APT, in just 3 steps. apt-offline is part of Debian and is [developed at Alioth](http://apt-offline.alioth.debian.org/).
+As you can see from the article above, apt-offline helps you achieve the power of APT, in just 3 steps. `apt-offline` is part of Debian and is [developed at Alioth](http://apt-offline.alioth.debian.org/).
