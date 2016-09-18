@@ -1,5 +1,7 @@
 This article is about Offline Package Management in Debian. Debian is a pretty well known project. One of the things that makes Debian very popular is APT (a.k.a Advanced Packaging Tool) which allows remote package downloads, upgrades and dependency resolution. Unfortunately it does require a network connection - unless you use `apt-offline`.
 
+![apt-offline-gui](https://lh6.googleusercontent.com/__etqz-yeP4s/TZ7xpWrqyeI/AAAAAAAABUU/fpZV_1oIn74/s640/apt-offline-advanced-options.png)
+
 In Debian, when you need to install a package, you usually would fire up the `apt-get` command and the software would just install without any hand holding.
 
 While APT is really very cool one of the main reasons for its success is the Debian Policy. The Debian Policy is like the brain of the project that controls the entire project ensuring that all the bits and pieces fit well together upto the Debian Standards. APT is just a result of the fantastic Debian Policy work.
