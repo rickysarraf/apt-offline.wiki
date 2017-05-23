@@ -1,3 +1,6 @@
+NOTE: An up-to-date copy of this howto is available at: https://www.researchut.com/tools/apt-offline
+
+
 This article is about Offline Package Management in Debian. Debian is a pretty well known project. One of the things that makes Debian very popular is APT (a.k.a Advanced Packaging Tool) which allows remote package downloads, upgrades and dependency resolution. Unfortunately it does require a network connection - unless you use `apt-offline`.
 
 ![apt-offline-gui](https://lh6.googleusercontent.com/__etqz-yeP4s/TZ7xpWrqyeI/AAAAAAAABUU/fpZV_1oIn74/s640/apt-offline-advanced-options.png)
