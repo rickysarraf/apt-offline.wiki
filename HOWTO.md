@@ -37,13 +37,10 @@ apt-offline would generate you an archive file or a folder with all the data. Th
 
 Generate a signature file on the Disconnected Debian box at home
 ```
-apt-offline set /tmp/apt-offline.sig
+apt-offline set /tmp/apt-offline.sig --update
 ```
 The above command will generate all information required from apt about updating its database.
 
-By default, with no additional arguments passed, apt-offline will extract information about **APT Package Database Update i.e. the --update option** as well as the list of **Packages to be upgraded i.e. the --upgrade option.**
-
-These options can also be individually passed if you want only one of those.
 
 **Step 2**
 
@@ -53,10 +50,6 @@ apt-offline get C:\apt-offline.sig --threads 5
 ```
 The above command will download data as mentioned in the signature file. To speed up downloads (that can be from multiple apt repositories), in this example we spawn 5 download threads.
 
-**Note:** It would be good to also download the bug reports for the packages that you are downloading. So that example now becomes:
-```
-apt-offline get C:\apt-offline.sig --bug-reports --threads 5
-```
 There are many more options that you can pass to `apt-offline`, like the `--bundle` option which would generate for you, an archive file with all the data.
 
 Once completed, you could just copy the data (an archive file, if you used the `--bundle` option) back to the removable medium and copy it back onto your offline host.
@@ -68,6 +61,31 @@ Once you're back upon the home Debian machine, you feed the data from the remova
 apt-offline install /media/USB/apt-offline.zip
 ```
 This will update the APT database on your disconnected machine seamlessly.
+
+**Step 4**
+
+Now that the `apt` indices have been updated, you need to extract the information about packages that can be `upgraded`
+```
+apt-offline set /tmp/apt-offline-upgrade.sig
+```
+This will signature file with details about all the packages that can be upgraded.
+
+** Step 5**
+Repeat same as `Step 2`
+
+```
+apt-offline get /tmp/apt-offline-upgrade.zip --bundle /tmp/upgrade.zip
+```
+This step will fetch all the packages that can be upgraded.
+
+** Step 6**
+Repeat same as `Step 3`
+
+```
+apt-offline install /tmp/upgrade.zip
+```
+This step will sync the packages that can be upgraded.
+
 
 If there were packages that needed to be upgraded, now they would all be available (with dependencies) in the APT database. So if you do an apt-get upgrade now, APT won't prompt you mentioning even a single bye download. APT would find that all required packages are already present in the APT cache.
 
