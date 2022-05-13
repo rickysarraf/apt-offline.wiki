@@ -69,6 +69,31 @@ apt-offline install /media/USB/apt-offline.zip
 ```
 This will update the APT database on your disconnected machine seamlessly.
 
+**Step 4**
+
+Now that the `apt` indices have been updated, you need to extract the information about packages that can be `upgraded`
+```
+apt-offline set /tmp/apt-offline-upgrade.sig
+```
+This will signature file with details about all the packages that can be upgraded.
+
+**Step 5**
+Repeat same as `Step 2`
+
+```
+apt-offline get /tmp/apt-offline-upgrade.zip --bundle /tmp/upgrade.zip
+```
+This step will fetch all the packages that can be upgraded.
+
+**Step 6**
+Repeat same as `Step 3`
+
+```
+apt-offline install /tmp/upgrade.zip
+```
+This step will sync the packages that can be upgraded.
+
+
 If there were packages that needed to be upgraded, now they would all be available (with dependencies) in the APT database. So if you do an apt-get upgrade now, APT won't prompt you mentioning even a single bye download. APT would find that all required packages are already present in the APT cache.
 
 If you had used the `--bug-reports` switch that I mentioned earlier, during install `apt-offline` would prompt you with the list of bug reports related to the packages on your machine that need be upgraded/installed - not just the list but the full bug report will be available for you to look at and evaluate the severity involved.
