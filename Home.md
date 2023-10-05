@@ -41,7 +41,11 @@ apt-offline set /tmp/apt-offline.sig
 ```
 The above command will generate all information required from apt about updating its database.
 
-By default, with no additional arguments passed, apt-offline will extract information about **APT Package Database Update i.e. the --update option** as well as the list of **Packages to be upgraded i.e. the --upgrade option.**
+Previously, by default, with no additional arguments passed, apt-offline will extract information about **APT Package Database Update i.e. the --update option** as well as the list of **Packages to be upgraded i.e. the --upgrade option.** This default is now changed and the user must provide the options explicitly. Additional context for this change is available here:
+
+* https://github.com/rickysarraf/apt-offline/commit/2cab46a31b65c1d4831da3b0b0ae0d7a2e4004dd
+
+
 
 These options can also be individually passed if you want only one of those.
 
