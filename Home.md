@@ -31,17 +31,17 @@ There, you could run apt-offline giving it the signature file. (e.g. "`apt-offli
 
 apt-offline would generate you an archive file or a folder with all the data. That data can be copied on a removable media. The removable media can be attached back to the disconnected Debian box at home and installed. (e.g. "`apt-offline install /tmp/apt-offline.zip`")
 
-**Let's start with a 3 step example**
+**Let's start with a step by step example**
 
 **Step 1**
 
 Generate a signature file on the Disconnected Debian box at home
 ```
-apt-offline set /tmp/apt-offline.sig
+apt-offline set /tmp/apt-offline.sig --update
 ```
-The above command will generate all information required from apt about updating its database.
+The above command will generate all information required from apt about updating its indices.
 
-Previously, by default, with no additional arguments passed, apt-offline will extract information about **APT Package Database Update i.e. the --update option** as well as the list of **Packages to be upgraded i.e. the --upgrade option.** This default is now changed and the user must provide the options explicitly. Additional context for this change is available here:
+Note: Previously, by default, with no additional arguments passed, apt-offline will extract information about **APT Package Database Update i.e. the --update option** as well as the list of **Packages to be upgraded i.e. the --upgrade option.** This default is now changed and the user must provide the options explicitly. Additional context for this change is available here:
 
 * https://github.com/rickysarraf/apt-offline/commit/2cab46a31b65c1d4831da3b0b0ae0d7a2e4004dd
 
@@ -77,9 +77,11 @@ This will update the APT database on your disconnected machine seamlessly.
 
 Now that the `apt` indices have been updated, you need to extract the information about packages that can be `upgraded`
 ```
-apt-offline set /tmp/apt-offline-upgrade.sig
+apt-offline set /tmp/apt-offline-upgrade.sig --upgrade
 ```
-This will signature file with details about all the packages that can be upgraded.
+This operation will generate a signature file with details about all the packages that can be upgraded.
+
+Note: If there are new package install requests, the user can pass the `--install-packages PKGNAME1 PKGNAME2` option. Refer to the manual page for more details.
 
 **Step 5**
 Repeat same as `Step 2`
